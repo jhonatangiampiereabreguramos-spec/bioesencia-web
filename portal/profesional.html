@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel del profesional · BioEsencia</title>
+  <link rel="icon" href="../assets/img/emblema.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="portal">
+<div class="app">
+  <aside class="side" aria-label="Menú del profesional">
+    <a href="../index.html" class="brand brand--light">
+      <img src="../assets/img/emblema.png" alt="" class="brand__logo" width="40" height="40">
+      <span class="brand__text"><b>Bio</b>Esencia</span>
+    </a>
+    <span class="side__role">Panel del profesional</span>
+    <nav>
+      <a href="#agenda"><i>📅</i>Mi agenda</a>
+      <a href="#pacientes"><i>👥</i>Mis pacientes</a>
+      <a href="#expediente"><i>📂</i>Expediente</a>
+      <a href="#plantillas"><i>📑</i>Formularios</a>
+    </nav>
+    <div class="side__foot">
+      <div class="side__user"><span class="av av--teal" id="meIni"></span><div><b id="meNombre"></b><small id="meRol"></small></div></div>
+      <a href="index.html" class="side__out">↩ Cerrar sesión</a>
+    </div>
+  </aside>
+  <div class="scrim"></div>
+
+  <main class="main">
+    <div class="top">
+      <button class="menu-btn" aria-label="Abrir menú">☰</button>
+      <div><h1 id="pageTitle"></h1><p id="pageSub"></p></div>
+      <div class="top__actions filters">
+        <label for="verComo" style="position:absolute;left:-9999px">Ver la maqueta como</label>
+        <select id="verComo" title="Solo para la maqueta: cambia de profesional para ver ambas rutas"></select>
+      </div>
+    </div>
+
+    <!-- AGENDA -->
+    <section class="view" id="agenda">
+      <div class="kpis">
+        <div class="kpi"><small>Citas hoy y mañana</small><b id="kHoy">0</b><span>según tu agenda</span></div>
+        <div class="kpi"><small>Formularios pendientes</small><b id="kPend">0</b><span>por completar</span></div>
+        <div class="kpi"><small>Pacientes activos</small><b id="kPac">0</b><span>este mes</span></div>
+        <div class="kpi"><small>Tu ruta</small><b id="kRuta" style="font-size:1.25rem;padding-top:.4rem"></b><span id="kRutaF"></span></div>
+      </div>
+      <div class="panel">
+        <div class="panel__head"><h2>Próximas atenciones</h2></div>
+        <div class="rows" id="listaAgenda"></div>
+      </div>
+      <p class="sample">Datos de ejemplo. El selector de arriba solo existe en la maqueta para ver un médico o un terapeuta.</p>
+    </section>
+
+    <!-- PACIENTES -->
+    <section class="view" id="pacientes">
+      <div class="panel">
+        <div class="panel__head"><h2>Pacientes asignados</h2><div class="filters"><input type="search" id="buscaPac" placeholder="Buscar paciente" aria-label="Buscar paciente"></div></div>
+        <div class="table-wrap">
+          <table class="tbl"><thead><tr><th>Paciente</th><th>Servicio</th><th>Ruta</th><th>Última cita</th><th>Formularios</th><th></th></tr></thead><tbody id="tPac"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPEDIENTE -->
+    <section class="view" id="expediente">
+      <div class="panel" style="margin-bottom:1.2rem">
+        <div class="patient-head">
+          <span class="av" id="exIni"></span>
+          <div><h2 id="exNombre"></h2><p id="exMeta"></p></div>
+          <div id="exRuta"></div>
+        </div>
+        <div class="flow" id="exFlow" style="margin-top:1rem"></div>
+      </div>
+      <div class="ftabs" id="exTabs" role="tablist" aria-label="Formularios del paciente"></div>
+      <div id="exForm"></div>
+    </section>
+
+    <!-- PLANTILLAS -->
+    <section class="view" id="plantillas">
+      <div class="docs" id="listaPlantillas"></div>
+      <div id="plantillaView"></div>
+    </section>
+  </main>
+</div>
+
+<script src="js/formularios.js"></script>
+<script src="js/portal.js"></script>
+<script>
+{
+  const estadoTxt = { ok: ["Completo", "badge--ok"], draft: ["Borrador", "badge--wait"], none: ["Pendiente", "badge--draft"] };
+  let me = BIO.profesionales[0];
+  let actual = null;
+
+  const sel = document.getElementById("verComo");
+  sel.innerHTML = BIO.profesionales.map((p) => `<option value="${p.id}">Ver como: ${BIO.esc(p.nombre)}</option>`).join("");
+  sel.addEventListener("change", () => { me = BIO.pro(+sel.value); actual = null; pintar(); });
+
+  const mias = () => BIO.reservas.filter((r) => r.pro === me.id && r.estado !== "Cancelada").sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+  const rutaDe = (r) => BIO.srv(r.servicio).ruta;
+  const pend = (r) => Object.values(r.forms).filter((e) => e !== "ok").length;
+
+  const pintar = () => {
+    document.getElementById("meIni").textContent = me.ini;
+    document.getElementById("meNombre").textContent = me.nombre;
+    document.getElementById("meRol").textContent = me.rol + " · " + me.esp;
+    const list = mias();
+    const ruta = me.rol === "Médico" ? "medica" : "terapeutica";
+    document.getElementById("kHoy").textContent = list.filter((r) => r.fecha <= "2026-12-23" && r.fecha >= "2026-12-20").length;
+    document.getElementById("kPend").textContent = list.reduce((n, r) => n + pend(r), 0);
+    document.getElementById("kPac").textContent = new Set(list.map((r) => r.paciente)).size;
+    document.getElementById("kRuta").textContent = BIO.rutas[ruta].nombre;
+    document.getElementById("kRutaF").textContent = "Formularios " + BIO.rutas[ruta].formularios.join(" · ");
+
+    document.getElementById("listaAgenda").innerHTML = list.length
+      ? list.map((r) => BIO.fila(r, `${BIO.estadoBadge(r.estado)} <a class="pbtn pbtn--sm" href="#expediente" data-abrir="${r.id}">Abrir expediente</a>`)).join("")
+      : `<p class="fx__nota">No tienes atenciones próximas.</p>`;
+    pintarPacientes();
+    if (location.hash === "#expediente") pintarExpediente();
+  };
+
+  const pintarPacientes = () => {
+    const q = document.getElementById("buscaPac").value.trim().toLowerCase();
+    const list = BIO.reservas.filter((r) => r.pro === me.id && r.paciente.toLowerCase().includes(q));
+    document.getElementById("tPac").innerHTML = list.map((r) => `<tr>
+      <td><div class="cell-user"><span class="av">${r.ini}</span><b>${BIO.esc(r.paciente)}</b></div></td>
+      <td>${BIO.esc(BIO.srv(r.servicio).nombre)}</td>
+      <td>${BIO.rutaTag(rutaDe(r))}</td>
+      <td>${BIO.fmtDia(r.fecha)}</td>
+      <td>${Object.keys(r.forms).length - pend(r)} de ${Object.keys(r.forms).length}</td>
+      <td><a class="pbtn pbtn--ghost pbtn--sm" href="#expediente" data-abrir="${r.id}">Abrir</a></td></tr>`).join("")
+      || `<tr><td colspan="6">Sin resultados.</td></tr>`;
+  };
+  document.getElementById("buscaPac").addEventListener("input", pintarPacientes);
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-abrir]");
+    if (a) actual = BIO.reservas.find((r) => r.id === a.dataset.abrir);
+  });
+
+  const pintarExpediente = () => {
+    actual = actual || mias()[0] || BIO.reservas.find((r) => r.pro === me.id);
+    if (!actual) { document.getElementById("exForm").innerHTML = `<p class="fx__nota">Elige un paciente desde tu agenda.</p>`; return; }
+    const ruta = rutaDe(actual);
+    document.getElementById("exIni").textContent = actual.ini;
+    document.getElementById("exNombre").textContent = actual.paciente;
+    document.getElementById("exMeta").textContent = `${BIO.srv(actual.servicio).nombre} · ${BIO.fmtDia(actual.fecha)} ${actual.hora} · ${actual.modalidad} · Reserva ${actual.id}`;
+    document.getElementById("exRuta").innerHTML = BIO.rutaTag(ruta);
+    const fs = BIO.rutas[ruta].formularios;
+    document.getElementById("exFlow").innerHTML = fs.map((f) => `<span>${f} ${BIO.esc(BIO.formularios[f].titulo)}</span>`).join("→");
+    const tabs = document.getElementById("exTabs");
+    tabs.innerHTML = fs.map((f) => {
+      const [t, c] = estadoTxt[actual.forms[f] || "none"];
+      return `<button type="button" role="tab" data-f="${f}"><b>${f}</b>${BIO.esc(BIO.formularios[f].titulo)} <span class="badge ${c}">${t}</span></button>`;
+    }).join("");
+    const abrir = (f) => {
+      tabs.querySelectorAll("button").forEach((b) => { const on = b.dataset.f === f; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on); });
+      // El 01 lo llena el paciente: el profesional solo lo consulta.
+      BIO.render(document.getElementById("exForm"), f, { soloLectura: f === "01", paciente: actual.paciente });
+    };
+    tabs.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => abrir(b.dataset.f)));
+    abrir(fs.find((f) => f !== "01" && actual.forms[f] !== "ok") || fs[1]);
+  };
+
+  // Biblioteca de formularios en blanco
+  const lp = document.getElementById("listaPlantillas");
+  lp.innerHTML = Object.entries(BIO.formularios).map(([id, f]) =>
+    `<button class="doc" data-p="${id}"><i>${f.icono}</i><div><b>${id} · ${BIO.esc(f.titulo)}</b><small>Lo llena: ${BIO.esc(f.llena)}${f.ruta ? " · " + (f.ruta === "medica" ? "Ruta médica" : "Ruta terapéutica") : " · Ambas rutas"}</small></div></button>`).join("");
+  const verPlantilla = (id) => {
+    lp.querySelectorAll(".doc").forEach((d) => d.classList.toggle("is-on", d.dataset.p === id));
+    BIO.render(document.getElementById("plantillaView"), id, {});
+  };
+  lp.querySelectorAll(".doc").forEach((d) => d.addEventListener("click", () => verPlantilla(d.dataset.p)));
+
+  BIO.app({
+    agenda: ["Mi agenda", "Tus próximas atenciones y lo que falta completar."],
+    pacientes: ["Mis pacientes", "Pacientes con reservas asignadas a ti."],
+    expediente: ["Expediente del paciente", "Los formularios que corresponden a su ruta de atención."],
+    plantillas: ["Formularios", "Los 6 formularios de BioEsencia en blanco."],
+  }, (v) => {
+    if (v === "expediente") pintarExpediente();
+    if (v === "plantillas" && !document.getElementById("plantillaView").innerHTML) verPlantilla("02");
+  });
+  pintar();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso al portal · BioEsencia</title>
+  <link rel="icon" href="../assets/img/emblema.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="portal">
+  <div class="auth">
+    <aside class="auth__art">
+      <a href="../index.html" class="brand brand--light">
+        <img src="../assets/img/emblema.png" alt="" class="brand__logo" width="44" height="44">
+        <span class="brand__text"><b>Bio</b>Esencia</span>
+      </a>
+      <div>
+        <h1>Tu espacio de bienestar, en un solo lugar</h1>
+        <p>Reserva tus teleconsultas, completa tu registro y recibe tus indicaciones y tu hoja de ruta sin salir de casa.</p>
+      </div>
+    </aside>
+
+    <main class="auth__panel">
+      <div class="auth__box">
+        <a href="../index.html" class="auth__back">← Volver a la web</a>
+        <h2>Ingresa al portal</h2>
+        <p class="muted" style="color:var(--muted);margin:0">Elige cómo vas a ingresar.</p>
+
+        <div class="roles" role="radiogroup" aria-label="Tipo de acceso">
+          <label class="role"><input type="radio" name="rol" value="paciente" checked><span><i>🌿</i>Paciente</span></label>
+          <label class="role"><input type="radio" name="rol" value="profesional"><span><i>🩺</i>Profesional</span></label>
+          <label class="role"><input type="radio" name="rol" value="admin"><span><i>🗂️</i>Administración</span></label>
+        </div>
+
+        <div class="tabs" id="tabs" role="tablist">
+          <button type="button" class="is-on" data-tab="login" role="tab" aria-selected="true">Iniciar sesión</button>
+          <button type="button" data-tab="registro" role="tab" aria-selected="false">Crear cuenta</button>
+        </div>
+
+        <form id="fLogin" novalidate>
+          <div class="ff"><label for="lEmail">Correo electrónico</label><input id="lEmail" type="email" autocomplete="email"></div>
+          <div class="ff"><label for="lPass">Contraseña</label><input id="lPass" type="password" autocomplete="current-password"></div>
+          <button class="pbtn" type="submit" style="width:100%">Ingresar</button>
+          <a href="#" style="text-align:center;font-size:.88rem;color:var(--copper-500);font-weight:600">¿Olvidaste tu contraseña?</a>
+        </form>
+
+        <form id="fRegistro" novalidate hidden>
+          <div class="ff"><label for="rNombre">Nombre y apellidos</label><input id="rNombre" type="text" autocomplete="name"></div>
+          <div class="ff"><label for="rEmail">Correo electrónico</label><input id="rEmail" type="email" autocomplete="email"></div>
+          <div class="ff"><label for="rTel">Teléfono / WhatsApp</label><input id="rTel" type="tel" autocomplete="tel" placeholder="+51 999 999 999"></div>
+          <div class="ff"><label for="rPass">Contraseña</label><input id="rPass" type="password" autocomplete="new-password"></div>
+          <label class="opt"><input type="checkbox" id="rAcepto"><span>Acepto el aviso de privacidad y el tratamiento de mis datos de salud</span></label>
+          <button class="pbtn" type="submit" style="width:100%">Crear mi cuenta</button>
+        </form>
+
+        <p class="hint" id="hint">Maqueta: cualquier dato te deja entrar.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+  {
+    const tabs = document.querySelectorAll("#tabs button");
+    const fLogin = document.getElementById("fLogin");
+    const fReg = document.getElementById("fRegistro");
+    const tabsBox = document.getElementById("tabs");
+    const destino = { paciente: "paciente.html", profesional: "profesional.html", admin: "admin.html" };
+    const rol = () => document.querySelector("input[name=rol]:checked").value;
+
+    const setTab = (t) => {
+      tabs.forEach((b) => { const on = b.dataset.tab === t; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on); });
+      fLogin.hidden = t !== "login";
+      fReg.hidden = t !== "registro";
+    };
+    tabs.forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+
+    // Solo los pacientes crean su cuenta; a profesionales y administración los da de alta el administrador.
+    document.querySelectorAll("input[name=rol]").forEach((r) => r.addEventListener("change", () => {
+      const esPaciente = rol() === "paciente";
+      tabsBox.hidden = !esPaciente;
+      if (!esPaciente) setTab("login");
+    }));
+
+    const entrar = (e) => { e.preventDefault(); location.href = destino[rol()]; };
+    fLogin.addEventListener("submit", entrar);
+    fReg.addEventListener("submit", entrar);
+  }
+  </script>
+</body>
+</html>

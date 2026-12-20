@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioEsencia · Teleconsulta de Medicina Integrativa &amp; Terapia Bioenergética</title>
+  <meta name="claude:search" content="Maqueta HTML de una página web para un consultorio de salud de teleconsulta en medicina integrativa y terapia bioenergética. Landing page con menú, servicios, pasos, sección nosotros, testimonios, preguntas frecuentes y formulario para agendar cita, más un portal de ejemplo con acceso de pacientes, panel del profesional con formularios clínicos y panel administrativo de reservas. Diseño verde y turquesa con animaciones y versión para celular.">
+  <meta name="description" content="BioEsencia: teleconsulta de medicina integrativa y terapia bioenergética. Agenda tu consulta en línea.">
+  <link rel="icon" href="assets/img/emblema.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="BioEsencia, inicio">
+        <img src="assets/img/emblema.png" alt="" class="brand__logo" width="44" height="44">
+        <span class="brand__text"><b>Bio</b>Esencia</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Principal">
+        <ul class="nav__list">
+          <li><a href="#inicio" class="nav__link is-active">Inicio</a></li>
+          <li><a href="#servicios" class="nav__link">Servicios</a></li>
+          <li><a href="#como-funciona" class="nav__link">Cómo funciona</a></li>
+          <li><a href="#nosotros" class="nav__link">Nosotros</a></li>
+          <li><a href="#testimonios" class="nav__link">Testimonios</a></li>
+          <li><a href="#faq" class="nav__link">Preguntas</a></li>
+        </ul>
+        <a href="portal/index.html" class="nav__link nav__account">Mi cuenta</a>
+        <a href="portal/index.html" class="btn btn--primary nav__cta">Agendar consulta</a>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--1"></span>
+        <span class="blob blob--2"></span>
+        <span class="blob blob--3"></span>
+        <canvas id="particles"></canvas>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="eyebrow reveal">🌿 Teleconsulta 100% en línea</span>
+          <h1 class="hero__title reveal" data-delay="1">
+            Sana desde tu <span class="text-gradient">esencia</span>,
+            cuerpo, mente y energía en equilibrio
+          </h1>
+          <p class="hero__lead reveal" data-delay="2">
+            Medicina integrativa y terapia bioenergética con un enfoque humano y
+            personalizado. Atiéndete desde casa con especialistas certificados.
+          </p>
+          <div class="hero__actions reveal" data-delay="3">
+            <a href="portal/index.html" class="btn btn--primary btn--lg">
+              Agendar mi teleconsulta
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>
+            </a>
+            <a href="#servicios" class="btn btn--ghost btn--lg">Ver servicios</a>
+          </div>
+          <ul class="hero__trust reveal" data-delay="4">
+            <li><strong>+1,200</strong><span>pacientes atendidos</span></li>
+            <li><strong>4.9 ★</strong><span>valoración promedio</span></li>
+            <li><strong>24 h</strong><span>para tu primera cita</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" data-delay="2">
+          <div class="orbit" aria-hidden="true">
+            <span class="orbit__ring orbit__ring--1"></span>
+            <span class="orbit__ring orbit__ring--2"></span>
+            <span class="orbit__ring orbit__ring--3"></span>
+            <span class="orbit__dot orbit__dot--a"></span>
+            <span class="orbit__dot orbit__dot--b"></span>
+            <span class="orbit__dot orbit__dot--c"></span>
+          </div>
+          <img src="assets/img/emblema.png" alt="Emblema de BioEsencia: un árbol unido a una hélice de ADN" class="hero__emblem" width="545" height="545">
+          <div class="float-card float-card--1">
+            <span class="float-card__icon">🩺</span>
+            <div><strong>Consulta médica</strong><small>Video en HD y receta digital</small></div>
+          </div>
+          <div class="float-card float-card--2">
+            <span class="float-card__icon">✨</span>
+            <div><strong>Equilibrio energético</strong><small>Terapia bioenergética</small></div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#servicios" class="scroll-hint" aria-label="Bajar a servicios"><span></span></a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Medicina integrativa</span><i>✦</i>
+        <span>Terapia bioenergética</span><i>✦</i>
+        <span>Nutrición funcional</span><i>✦</i>
+        <span>Manejo del estrés</span><i>✦</i>
+        <span>Fitoterapia</span><i>✦</i>
+        <span>Bienestar emocional</span><i>✦</i>
+        <span>Medicina integrativa</span><i>✦</i>
+        <span>Terapia bioenergética</span><i>✦</i>
+        <span>Nutrición funcional</span><i>✦</i>
+        <span>Manejo del estrés</span><i>✦</i>
+        <span>Fitoterapia</span><i>✦</i>
+        <span>Bienestar emocional</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Nuestros servicios</span>
+          <h2 class="section__title">Un cuidado <span class="text-gradient">integral</span> para cada etapa de tu vida</h2>
+          <p class="section__lead">Combinamos la ciencia médica con terapias complementarias para tratar la causa, no solo los síntomas.</p>
+        </header>
+
+        <div class="cards">
+          <article class="card reveal" data-delay="1">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9Z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg>
+            </div>
+            <h3 class="card__title">Medicina integrativa</h3>
+            <p class="card__text">Evaluación completa de tu salud con un plan que une tratamiento convencional y natural.</p>
+            <a href="#agendar" class="card__link">Agendar <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card reveal" data-delay="2">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+            </div>
+            <h3 class="card__title">Terapia bioenergética</h3>
+            <p class="card__text">Sesiones guiadas para liberar tensiones, recuperar tu energía vital y armonizar cuerpo y mente.</p>
+            <a href="#agendar" class="card__link">Agendar <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card reveal" data-delay="3">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16Z"/><path d="M4 20c4-4 7-7 11-10"/></svg>
+            </div>
+            <h3 class="card__title">Nutrición funcional</h3>
+            <p class="card__text">Planes de alimentación personalizados para mejorar tu digestión, energía y sistema inmune.</p>
+            <a href="#agendar" class="card__link">Agendar <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card reveal" data-delay="1">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3a4 4 0 0 0-4 4v1a3 3 0 0 0 0 6v1a4 4 0 0 0 4 4h1V3H9Z"/><path d="M15 3a4 4 0 0 1 4 4v1a3 3 0 0 1 0 6v1a4 4 0 0 1-4 4h-1V3h1Z"/></svg>
+            </div>
+            <h3 class="card__title">Manejo del estrés y ansiedad</h3>
+            <p class="card__text">Técnicas de respiración, mindfulness y acompañamiento para recuperar la calma.</p>
+            <a href="#agendar" class="card__link">Agendar <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card reveal" data-delay="2">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v6l-5 9a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-9V2"/><path d="M8 2h8M7 15h10"/></svg>
+            </div>
+            <h3 class="card__title">Fitoterapia</h3>
+            <p class="card__text">Uso responsable de plantas medicinales como apoyo a tu tratamiento, con respaldo clínico.</p>
+            <a href="#agendar" class="card__link">Agendar <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card reveal" data-delay="3">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+            </div>
+            <h3 class="card__title">Seguimiento continuo</h3>
+            <p class="card__text">Controles periódicos, mensajes con tu especialista y ajustes de tu plan cuando lo necesites.</p>
+            <a href="#agendar" class="card__link">Agendar <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO FUNCIONA ============ -->
+    <section class="section section--tinted" id="como-funciona">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Cómo funciona</span>
+          <h2 class="section__title">Tu teleconsulta en <span class="text-gradient">4 pasos</span></h2>
+          <p class="section__lead">Sin filas ni traslados. Solo necesitas tu celular o computadora y conexión a internet.</p>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal" data-delay="1">
+            <span class="step__num">01</span>
+            <h3>Elige tu servicio</h3>
+            <p>Selecciona la especialidad y el horario que mejor se adapte a ti.</p>
+          </li>
+          <li class="step reveal" data-delay="2">
+            <span class="step__num">02</span>
+            <h3>Confirma tu cita</h3>
+            <p>Recibe la confirmación y el enlace de la videollamada por correo y WhatsApp.</p>
+          </li>
+          <li class="step reveal" data-delay="3">
+            <span class="step__num">03</span>
+            <h3>Conéctate</h3>
+            <p>Atiéndete por video con tu especialista desde donde estés.</p>
+          </li>
+          <li class="step reveal" data-delay="4">
+            <span class="step__num">04</span>
+            <h3>Recibe tu plan</h3>
+            <p>Obtén tu plan de tratamiento, receta digital y seguimiento personalizado.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ NOSOTROS ============ -->
+    <section class="section" id="nosotros">
+      <div class="container about">
+        <div class="about__media reveal">
+          <div class="about__frame">
+            <img src="assets/img/logo-completo.jpg" alt="Logotipo de BioEsencia" width="1024" height="1024" loading="lazy">
+          </div>
+          <div class="about__badge">
+            <strong>10+</strong>
+            <span>años cuidando tu bienestar</span>
+          </div>
+        </div>
+
+        <div class="about__content">
+          <span class="eyebrow reveal">Sobre nosotros</span>
+          <h2 class="section__title reveal" data-delay="1">La raíz de tu salud está en tu <span class="text-gradient">equilibrio</span></h2>
+          <p class="reveal" data-delay="2">
+            En BioEsencia creemos que cada persona es única. Por eso unimos la medicina
+            basada en evidencia con terapias bioenergéticas para acompañarte de forma
+            integral, cercana y desde la comodidad de tu hogar.
+          </p>
+          <ul class="checklist reveal" data-delay="3">
+            <li>Especialistas certificados en medicina integrativa</li>
+            <li>Atención personalizada y confidencial</li>
+            <li>Plataforma segura de videoconsulta</li>
+            <li>Receta e informes en formato digital</li>
+          </ul>
+
+          <div class="stats reveal" data-delay="4">
+            <div class="stat"><strong class="counter" data-target="1200" data-prefix="+">0</strong><span>Pacientes</span></div>
+            <div class="stat"><strong class="counter" data-target="98" data-suffix="%">0</strong><span>Satisfacción</span></div>
+            <div class="stat"><strong class="counter" data-target="15">0</strong><span>Países</span></div>
+          </div>
+          <p class="sample-note">Cifras de ejemplo: reemplázalas por las reales.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIOS ============ -->
+    <section class="section section--dark" id="testimonios">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow eyebrow--light">Testimonios</span>
+          <h2 class="section__title">Historias que <span class="text-gradient text-gradient--light">florecen</span></h2>
+          <p class="sample-note sample-note--light">Testimonios de ejemplo para la maqueta.</p>
+        </header>
+
+        <div class="slider reveal" data-delay="1">
+          <div class="slider__track" id="sliderTrack">
+            <figure class="testimonial">
+              <blockquote>“Después de años con migraña, por fin encontré un tratamiento que mira todo mi cuerpo. La consulta en línea fue muy cómoda.”</blockquote>
+              <figcaption><span class="avatar">MR</span><div><strong>María R.</strong><small>Lima, Perú</small></div></figcaption>
+            </figure>
+            <figure class="testimonial">
+              <blockquote>“Las sesiones de terapia bioenergética me ayudaron a dormir mejor y a manejar mi ansiedad. Un trato muy humano.”</blockquote>
+              <figcaption><span class="avatar">JC</span><div><strong>Jorge C.</strong><small>Bogotá, Colombia</small></div></figcaption>
+            </figure>
+            <figure class="testimonial">
+              <blockquote>“Me encantó el plan de nutrición funcional. Tengo más energía y mis análisis mejoraron en tres meses.”</blockquote>
+              <figcaption><span class="avatar">AL</span><div><strong>Ana L.</strong><small>Ciudad de México</small></div></figcaption>
+            </figure>
+          </div>
+          <div class="slider__controls">
+            <button class="slider__btn" id="prevSlide" aria-label="Testimonio anterior">←</button>
+            <div class="slider__dots" id="sliderDots"></div>
+            <button class="slider__btn" id="nextSlide" aria-label="Testimonio siguiente">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 class="section__title">Resolvemos tus <span class="text-gradient">dudas</span></h2>
+        </header>
+
+        <div class="faq">
+          <details class="faq__item reveal" data-delay="1">
+            <summary>¿Qué necesito para mi teleconsulta?</summary>
+            <p>Un celular, tablet o computadora con cámara, micrófono y conexión estable a internet. Te enviaremos el enlace antes de tu cita.</p>
+          </details>
+          <details class="faq__item reveal" data-delay="2">
+            <summary>¿Cuánto dura cada sesión?</summary>
+            <p>La primera consulta dura alrededor de 50 minutos. Las sesiones de seguimiento duran entre 30 y 40 minutos.</p>
+          </details>
+          <details class="faq__item reveal" data-delay="3">
+            <summary>¿Qué es la terapia bioenergética?</summary>
+            <p>Es un enfoque complementario que trabaja la relación entre el cuerpo, las emociones y la energía, mediante respiración, movimiento y técnicas de relajación guiadas.</p>
+          </details>
+          <details class="faq__item reveal" data-delay="4">
+            <summary>¿Qué métodos de pago aceptan?</summary>
+            <p>Tarjetas de crédito y débito, transferencia bancaria y billeteras digitales. El pago se confirma al reservar tu cita.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AGENDAR ============ -->
+    <section class="section section--cta" id="agendar">
+      <div class="container booking">
+        <div class="booking__info reveal">
+          <span class="eyebrow eyebrow--light">Agenda tu cita</span>
+          <h2 class="section__title">Da el primer paso hacia tu bienestar</h2>
+          <p>Déjanos tus datos y un especialista te contactará en menos de 24 horas para confirmar tu teleconsulta.</p>
+          <ul class="contact-list">
+            <li><span>📞</span> +51 900 000 000</li>
+            <li><span>✉️</span> contacto@bioesencia.com</li>
+            <li><span>🕘</span> Lun a Sáb · 8:00 a 20:00</li>
+          </ul>
+        </div>
+
+        <form class="form reveal" data-delay="2" id="bookingForm" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label for="nombre">Nombre completo</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+              <small class="field__error">Escribe tu nombre para poder llamarte así.</small>
+            </div>
+            <div class="field">
+              <label for="telefono">Teléfono / WhatsApp</label>
+              <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+51 999 999 999" required>
+              <small class="field__error">Necesitamos un número para confirmar tu cita.</small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <small class="field__error">Revisa el formato, por ejemplo nombre@correo.com.</small>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="servicio">Servicio</label>
+              <select id="servicio" name="servicio">
+                <option>Medicina integrativa</option>
+                <option>Terapia bioenergética</option>
+                <option>Nutrición funcional</option>
+                <option>Manejo del estrés y ansiedad</option>
+                <option>Fitoterapia</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fecha">Fecha preferida</label>
+              <input id="fecha" name="fecha" type="date">
+            </div>
+          </div>
+          <div class="field">
+            <label for="mensaje">Cuéntanos brevemente tu motivo de consulta</label>
+            <textarea id="mensaje" name="mensaje" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Solicitar teleconsulta</button>
+          <p class="form__success" id="formSuccess" role="status" hidden>¡Gracias! Te contactaremos pronto para confirmar tu cita. 🌿</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="brand brand--light">
+          <img src="assets/img/emblema.png" alt="" class="brand__logo" width="44" height="44">
+          <span class="brand__text"><b>Bio</b>Esencia</span>
+        </a>
+        <p>Teleconsulta de Medicina Integrativa &amp; Terapia Bioenergética.</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#faq">Preguntas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Medicina integrativa</a></li>
+          <li><a href="#servicios">Terapia bioenergética</a></li>
+          <li><a href="#servicios">Nutrición funcional</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="TikTok">tt</a>
+          <a href="#" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <small>© <span id="year">2026</span> BioEsencia. Todos los derechos reservados.</small>
+      <small><a href="#">Política de privacidad</a> · <a href="#">Términos</a></small>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a href="https://wa.me/51900000000" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5l-.5-.3Z"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

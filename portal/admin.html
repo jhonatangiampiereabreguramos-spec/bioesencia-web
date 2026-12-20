@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración · BioEsencia</title>
+  <link rel="icon" href="../assets/img/emblema.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="portal">
+<div class="app">
+  <aside class="side" aria-label="Menú de administración">
+    <a href="../index.html" class="brand brand--light">
+      <img src="../assets/img/emblema.png" alt="" class="brand__logo" width="40" height="40">
+      <span class="brand__text"><b>Bio</b>Esencia</span>
+    </a>
+    <span class="side__role">Administración</span>
+    <nav>
+      <a href="#resumen"><i>📊</i>Resumen</a>
+      <a href="#reservas"><i>📅</i>Reservas</a>
+      <a href="#profesionales"><i>🩺</i>Profesionales</a>
+      <a href="#servicios"><i>🌿</i>Servicios y rutas</a>
+      <a href="#pacientes"><i>👥</i>Pacientes</a>
+    </nav>
+    <div class="side__foot">
+      <div class="side__user"><span class="av av--teal">AD</span><div><b>Administración</b><small>Recepción BioEsencia</small></div></div>
+      <a href="index.html" class="side__out">↩ Cerrar sesión</a>
+    </div>
+  </aside>
+  <div class="scrim"></div>
+
+  <main class="main">
+    <div class="top">
+      <button class="menu-btn" aria-label="Abrir menú">☰</button>
+      <div><h1 id="pageTitle"></h1><p id="pageSub"></p></div>
+      <div class="top__actions">
+        <button class="pbtn pbtn--ghost" onclick="BIO.modal('mPro', true)">➕ Profesional</button>
+        <button class="pbtn pbtn--copper" onclick="BIO.modal('mRes', true)">➕ Reserva</button>
+      </div>
+    </div>
+
+    <!-- RESUMEN -->
+    <section class="view" id="resumen">
+      <div class="kpis">
+        <div class="kpi"><small>Reservas esta semana</small><b id="kRes">0</b><span>▲ 12% vs. semana anterior</span></div>
+        <div class="kpi"><small>Por confirmar</small><b id="kPen">0</b><span>requieren acción</span></div>
+        <div class="kpi"><small>Profesionales activos</small><b id="kPro">0</b><span id="kProT"></span></div>
+        <div class="kpi"><small>Formularios incompletos</small><b id="kFor">0</b><span>en reservas activas</span></div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <div class="panel__head"><h2>Por confirmar</h2><a href="#reservas" class="pbtn pbtn--ghost pbtn--sm">Ver reservas</a></div>
+          <div class="rows" id="porConfirmar"></div>
+        </div>
+        <div class="panel">
+          <h2>Reservas por ruta</h2>
+          <div id="barRutas"></div>
+          <h2 style="margin-top:1.4rem">Servicios más pedidos</h2>
+          <div id="barServicios"></div>
+        </div>
+      </div>
+      <p class="sample">Datos de ejemplo para la maqueta.</p>
+    </section>
+
+    <!-- RESERVAS -->
+    <section class="view" id="reservas">
+      <div class="panel">
+        <div class="panel__head">
+          <div class="chips" id="chipsEstado">
+            <button class="chip is-on" data-e="">Todas</button><button class="chip" data-e="Pendiente">Pendientes</button>
+            <button class="chip" data-e="Confirmada">Confirmadas</button><button class="chip" data-e="Atendida">Atendidas</button><button class="chip" data-e="Cancelada">Canceladas</button>
+          </div>
+          <div class="filters">
+            <input type="search" id="qRes" placeholder="Buscar paciente o código" aria-label="Buscar reserva">
+            <select id="fRuta" aria-label="Filtrar por ruta"><option value="">Todas las rutas</option><option value="medica">Ruta médica</option><option value="terapeutica">Ruta terapéutica</option></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl"><thead><tr><th>Código</th><th>Paciente</th><th>Servicio</th><th>Profesional</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tRes"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFESIONALES -->
+    <section class="view" id="profesionales">
+      <div class="panel__head">
+        <div class="chips" id="chipsRol"><button class="chip is-on" data-r="">Todos</button><button class="chip" data-r="Médico">Médicos</button><button class="chip" data-r="Terapeuta">Terapeutas</button></div>
+      </div>
+      <div class="pros" id="listaPros"></div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="view" id="servicios">
+      <div class="panel">
+        <p class="fx__nota">La ruta define qué formularios se abren para cada reserva. <b>Ruta médica:</b> 01 → 02 → 03 → 05. <b>Ruta terapéutica:</b> 01 → 02 → 04 → 06.</p>
+        <div class="table-wrap">
+          <table class="tbl"><thead><tr><th>Servicio</th><th>Ruta de atención</th><th>Profesionales</th><th>Activo</th></tr></thead><tbody id="tSrv"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACIENTES -->
+    <section class="view" id="pacientes">
+      <div class="panel">
+        <div class="panel__head"><h2>Pacientes registrados</h2><div class="filters"><input type="search" id="qPac" placeholder="Buscar paciente" aria-label="Buscar paciente"></div></div>
+        <div class="table-wrap">
+          <table class="tbl"><thead><tr><th>Paciente</th><th>Registro inicial (01)</th><th>Reservas</th><th>Última atención</th></tr></thead><tbody id="tPacA"></tbody></table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal: nuevo profesional -->
+<div class="modal" id="mPro" role="dialog" aria-modal="true" aria-labelledby="mProT">
+  <div class="modal__box">
+    <h2 id="mProT">Agregar profesional</h2>
+    <form id="formPro" novalidate>
+      <div class="ff"><label for="npNom">Nombre completo</label><input id="npNom" required></div>
+      <div class="grid2" style="gap:.9rem">
+        <div class="ff"><label for="npRol">Tipo</label><select id="npRol"><option>Médico</option><option>Terapeuta</option></select></div>
+        <div class="ff"><label for="npPais">País donde ejerce</label><input id="npPais" value="Perú"></div>
+      </div>
+      <div class="ff"><label for="npEsp">Especialidad</label><input id="npEsp"></div>
+      <div class="ff"><label for="npLic">N.º de colegiatura / licencia</label><input id="npLic"></div>
+      <fieldset class="ff"><legend>Servicios que atiende</legend><div class="opts opts--grid" id="npSrv"></div></fieldset>
+      <div class="modal__actions"><button type="button" class="pbtn pbtn--ghost" data-close>Cancelar</button><button type="submit" class="pbtn">Guardar profesional</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: nueva / editar reserva -->
+<div class="modal" id="mRes" role="dialog" aria-modal="true" aria-labelledby="mResT">
+  <div class="modal__box">
+    <h2 id="mResT">Nueva reserva</h2>
+    <form id="formRes" novalidate>
+      <div class="ff"><label for="nrPac">Paciente</label><input id="nrPac" required></div>
+      <div class="ff"><label for="nrSrv">Servicio</label><select id="nrSrv"></select></div>
+      <div class="ff"><label for="nrPro">Profesional</label><select id="nrPro"></select></div>
+      <div class="grid2" style="gap:.9rem">
+        <div class="ff"><label for="nrFecha">Fecha</label><input id="nrFecha" type="date" value="2026-12-24"></div>
+        <div class="ff"><label for="nrHora">Hora</label><input id="nrHora" type="time" value="10:00"></div>
+      </div>
+      <div class="ff"><label for="nrMod">Modalidad</label><select id="nrMod"><option>Online</option><option>Presencial</option></select></div>
+      <div class="modal__actions"><button type="button" class="pbtn pbtn--ghost" data-close>Cancelar</button><button type="submit" class="pbtn">Guardar reserva</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="js/formularios.js"></script>
+<script src="js/portal.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const srvActivo = Object.fromEntries(BIO.servicios.map((s) => [s.id, true]));
+  let editando = null;
+
+  /* ---------- Resumen ---------- */
+  const barras = (pares, total) => pares.map(([k, n, color]) => `
+    <div style="margin-bottom:.7rem">
+      <div style="display:flex;justify-content:space-between;font-size:.88rem"><span>${k}</span><b>${n}</b></div>
+      <div style="height:10px;border-radius:99px;background:var(--cream-100);overflow:hidden"><span style="display:block;height:100%;width:${(n / total) * 100}%;background:${color};border-radius:99px;animation:grow 900ms var(--ease-out) both"></span></div>
+    </div>`).join("");
+  const pintarResumen = () => {
+    const act = BIO.reservas.filter((r) => r.estado !== "Cancelada");
+    $("kRes").textContent = BIO.reservas.length;
+    $("kPen").textContent = BIO.reservas.filter((r) => r.estado === "Pendiente").length;
+    const activos = BIO.profesionales.filter((p) => p.activo);
+    $("kPro").textContent = activos.length;
+    $("kProT").textContent = `${activos.filter((p) => p.rol === "Médico").length} médicos · ${activos.filter((p) => p.rol === "Terapeuta").length} terapeutas`;
+    $("kFor").textContent = act.reduce((n, r) => n + Object.values(r.forms).filter((e) => e !== "ok").length, 0);
+    $("porConfirmar").innerHTML = BIO.reservas.filter((r) => r.estado === "Pendiente")
+      .map((r) => BIO.fila(r, `<button class="pbtn pbtn--sm" data-conf="${r.id}">Confirmar</button>`)).join("") || `<p class="fx__nota">Todo al día 🌿</p>`;
+    const med = act.filter((r) => BIO.srv(r.servicio).ruta === "medica").length;
+    $("barRutas").innerHTML = barras([["Ruta médica", med, "var(--teal-500)"], ["Ruta terapéutica", act.length - med, "var(--copper-500)"]], act.length || 1);
+    const cuenta = {};
+    act.forEach((r) => { cuenta[r.servicio] = (cuenta[r.servicio] || 0) + 1; });
+    const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    $("barServicios").innerHTML = barras(top.map(([id, n]) => [BIO.srv(id).nombre, n, "var(--green-600)"]), top[0]?.[1] || 1);
+  };
+
+  /* ---------- Reservas ---------- */
+  let fEstado = "";
+  const pintarReservas = () => {
+    const q = $("qRes").value.trim().toLowerCase();
+    const ruta = $("fRuta").value;
+    const list = BIO.reservas.filter((r) => (!fEstado || r.estado === fEstado) && (!ruta || BIO.srv(r.servicio).ruta === ruta)
+      && (r.paciente.toLowerCase().includes(q) || r.id.toLowerCase().includes(q)));
+    $("tRes").innerHTML = list.map((r) => `<tr>
+      <td><b>${r.id}</b></td>
+      <td><div class="cell-user"><span class="av">${r.ini}</span>${BIO.esc(r.paciente)}</div></td>
+      <td>${BIO.esc(BIO.srv(r.servicio).nombre)}<br>${BIO.rutaTag(BIO.srv(r.servicio).ruta)}</td>
+      <td>${BIO.esc(BIO.pro(r.pro).nombre)}</td>
+      <td>${BIO.fmtDia(r.fecha)}<br><small>${r.hora} · ${r.modalidad}</small></td>
+      <td>${BIO.estadoBadge(r.estado)}</td>
+      <td><div style="display:flex;gap:.4rem">
+        ${r.estado === "Pendiente" ? `<button class="pbtn pbtn--sm" data-conf="${r.id}">Confirmar</button>` : ""}
+        <button class="pbtn pbtn--ghost pbtn--sm" data-edit="${r.id}">Editar</button>
+        ${["Pendiente", "Confirmada"].includes(r.estado) ? `<button class="pbtn pbtn--ghost pbtn--sm" data-cancel="${r.id}" aria-label="Cancelar reserva ${r.id}">Cancelar</button>` : ""}
+      </div></td></tr>`).join("") || `<tr><td colspan="7">No hay reservas con esos filtros.</td></tr>`;
+  };
+  document.querySelectorAll("#chipsEstado .chip").forEach((c) => c.addEventListener("click", () => {
+    document.querySelectorAll("#chipsEstado .chip").forEach((x) => x.classList.toggle("is-on", x === c));
+    fEstado = c.dataset.e; pintarReservas();
+  }));
+  $("qRes").addEventListener("input", pintarReservas);
+  $("fRuta").addEventListener("change", pintarReservas);
+
+  /* ---------- Profesionales ---------- */
+  let fRol = "";
+  const pintarPros = () => {
+    $("listaPros").innerHTML = BIO.profesionales.filter((p) => !fRol || p.rol === fRol).map((p, i) => `
+      <article class="pro" style="animation-delay:${i * 60}ms">
+        <div class="pro__top"><span class="av ${p.rol === "Médico" ? "av--teal" : ""}">${p.ini}</span><div><b>${BIO.esc(p.nombre)}</b><br><small>${p.rol} · ${BIO.esc(p.esp)}</small></div></div>
+        <div class="pro__tags">${p.servicios.map((s) => `<span>${BIO.esc(BIO.srv(s).nombre)}</span>`).join("")}</div>
+        <small>📍 ${BIO.esc(p.pais)} · ${BIO.reservas.filter((r) => r.pro === p.id && r.estado !== "Cancelada").length} reservas activas</small>
+        <div class="pro__foot">
+          <span class="badge ${p.activo ? "badge--ok" : "badge--draft"}">${p.activo ? "Recibe reservas" : "Pausado"}</span>
+          <label class="switch" title="Recibir reservas"><input type="checkbox" data-pro="${p.id}" ${p.activo ? "checked" : ""} aria-label="Recibir reservas: ${BIO.esc(p.nombre)}"><span></span></label>
+        </div>
+      </article>`).join("");
+  };
+  document.querySelectorAll("#chipsRol .chip").forEach((c) => c.addEventListener("click", () => {
+    document.querySelectorAll("#chipsRol .chip").forEach((x) => x.classList.toggle("is-on", x === c));
+    fRol = c.dataset.r; pintarPros();
+  }));
+  $("listaPros").addEventListener("change", (e) => {
+    const p = BIO.pro(+e.target.dataset.pro);
+    p.activo = e.target.checked; pintarPros();
+    BIO.toast(p.activo ? `${p.nombre} vuelve a recibir reservas.` : `${p.nombre} queda en pausa: no aparecerá al reservar.`);
+  });
+
+  $("npSrv").innerHTML = BIO.servicios.map((s) => `<label class="opt"><input type="checkbox" value="${s.id}"><span>${BIO.esc(s.nombre)}</span></label>`).join("");
+  $("formPro").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nom = $("npNom").value.trim();
+    if (!nom) { $("npNom").focus(); return BIO.toast("Escribe el nombre del profesional."); }
+    BIO.profesionales.push({
+      id: Date.now(), nombre: nom, rol: $("npRol").value, esp: $("npEsp").value || "Sin especialidad", pais: $("npPais").value,
+      ini: nom.split(/\s+/).filter((w) => !/^(dr|dra)\.?$/i.test(w)).map((w) => w[0]).slice(0, 2).join("").toUpperCase(),
+      servicios: [...$("npSrv").querySelectorAll("input:checked")].map((i) => i.value), activo: true,
+    });
+    e.target.reset(); BIO.modal("mPro", false); pintarPros(); llenarSelects();
+    BIO.toast(`${nom} fue agregado.`);
+    location.hash = "profesionales";
+  });
+
+  /* ---------- Servicios ---------- */
+  const pintarServicios = () => {
+    $("tSrv").innerHTML = BIO.servicios.map((s) => `<tr>
+      <td><b>${BIO.esc(s.nombre)}</b></td>
+      <td><div class="seg" role="group" aria-label="Ruta de ${BIO.esc(s.nombre)}">
+        <button type="button" data-srv="${s.id}" data-r="medica" class="${s.ruta === "medica" ? "is-on" : ""}">Médica</button>
+        <button type="button" data-srv="${s.id}" data-r="terapeutica" class="${s.ruta === "terapeutica" ? "is-on" : ""}">Terapéutica</button></div></td>
+      <td>${BIO.profesionales.filter((p) => p.servicios.includes(s.id)).map((p) => BIO.esc(p.nombre)).join(", ") || "<small>Sin asignar</small>"}</td>
+      <td><label class="switch"><input type="checkbox" data-act="${s.id}" ${srvActivo[s.id] ? "checked" : ""} aria-label="Servicio activo: ${BIO.esc(s.nombre)}"><span></span></label></td></tr>`).join("");
+  };
+  $("tSrv").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-srv]");
+    if (!b) return;
+    BIO.srv(b.dataset.srv).ruta = b.dataset.r;
+    pintarServicios();
+    BIO.toast(`${BIO.srv(b.dataset.srv).nombre} ahora sigue la ${b.dataset.r === "medica" ? "ruta médica" : "ruta terapéutica"}.`);
+  });
+  $("tSrv").addEventListener("change", (e) => { srvActivo[e.target.dataset.act] = e.target.checked; });
+
+  /* ---------- Pacientes ---------- */
+  const pintarPacientes = () => {
+    const q = $("qPac").value.trim().toLowerCase();
+    const por = {};
+    BIO.reservas.forEach((r) => { (por[r.paciente] = por[r.paciente] || []).push(r); });
+    $("tPacA").innerHTML = Object.entries(por).filter(([n]) => n.toLowerCase().includes(q)).map(([n, rs]) => {
+      const f01 = rs[0].forms["01"];
+      return `<tr><td><div class="cell-user"><span class="av">${rs[0].ini}</span><b>${BIO.esc(n)}</b></div></td>
+        <td><span class="badge ${f01 === "ok" ? "badge--ok" : "badge--wait"}">${f01 === "ok" ? "Completo" : "Incompleto"}</span></td>
+        <td>${rs.length}</td><td>${BIO.fmtDia(rs.map((r) => r.fecha).sort().pop())}</td></tr>`;
+    }).join("");
+  };
+  $("qPac").addEventListener("input", pintarPacientes);
+
+  /* ---------- Acciones sobre reservas ---------- */
+  const llenarSelects = () => {
+    $("nrSrv").innerHTML = BIO.servicios.map((s) => `<option value="${s.id}">${BIO.esc(s.nombre)}</option>`).join("");
+    $("nrPro").innerHTML = BIO.profesionales.map((p) => `<option value="${p.id}">${BIO.esc(p.nombre)}</option>`).join("");
+  };
+  llenarSelects();
+  const refrescar = () => { pintarResumen(); pintarReservas(); pintarPacientes(); };
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest("[data-conf]"), x = e.target.closest("[data-cancel]"), ed = e.target.closest("[data-edit]");
+    if (c) { BIO.reservas.find((r) => r.id === c.dataset.conf).estado = "Confirmada"; refrescar(); BIO.toast(`Reserva ${c.dataset.conf} confirmada. Se avisa al paciente.`); }
+    if (x) { BIO.reservas.find((r) => r.id === x.dataset.cancel).estado = "Cancelada"; refrescar(); BIO.toast(`Reserva ${x.dataset.cancel} cancelada.`); }
+    if (ed) {
+      const r = BIO.reservas.find((y) => y.id === ed.dataset.edit);
+      editando = r;
+      $("mResT").textContent = "Editar reserva " + r.id;
+      $("nrPac").value = r.paciente; $("nrSrv").value = r.servicio; $("nrPro").value = r.pro;
+      $("nrFecha").value = r.fecha; $("nrHora").value = r.hora; $("nrMod").value = r.modalidad;
+      BIO.modal("mRes", true);
+    }
+  });
+  document.querySelector(".top__actions .pbtn--copper").addEventListener("click", () => { editando = null; $("mResT").textContent = "Nueva reserva"; $("formRes").reset(); });
+  $("formRes").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const pac = $("nrPac").value.trim();
+    if (!pac) { $("nrPac").focus(); return BIO.toast("Escribe el nombre del paciente."); }
+    const datos = { paciente: pac, servicio: $("nrSrv").value, pro: +$("nrPro").value, fecha: $("nrFecha").value, hora: $("nrHora").value, modalidad: $("nrMod").value };
+    if (editando) Object.assign(editando, datos);
+    else {
+      const ruta = BIO.srv(datos.servicio).ruta;
+      BIO.reservas.unshift({ id: "R-" + (1031 + BIO.reservas.length), ini: pac.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase(), estado: "Pendiente",
+        forms: Object.fromEntries(BIO.rutas[ruta].formularios.map((f) => [f, "none"])), ...datos });
+    }
+    BIO.modal("mRes", false); refrescar();
+    BIO.toast(editando ? "Reserva actualizada." : "Reserva creada como pendiente.");
+    location.hash = "reservas";
+  });
+
+  BIO.app({
+    resumen: ["Resumen", "Cómo va la operación de BioEsencia esta semana."],
+    reservas: ["Reservas", "Confirma, reasigna o cancela las citas."],
+    profesionales: ["Profesionales", "Médicos y terapeutas, y los servicios que atienden."],
+    servicios: ["Servicios y rutas", "Qué formularios se abren según el servicio reservado."],
+    pacientes: ["Pacientes", "Cuentas de pacientes y estado de su registro."],
+  }, (v) => {
+    if (v === "resumen") pintarResumen();
+    if (v === "reservas") pintarReservas();
+    if (v === "profesionales") pintarPros();
+    if (v === "servicios") pintarServicios();
+    if (v === "pacientes") pintarPacientes();
+  });
+}
+</script>
+<style>@keyframes grow { from { width: 0; } }</style>
+</body>
+</html>

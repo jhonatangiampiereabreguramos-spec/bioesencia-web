@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi cuenta · BioEsencia</title>
+  <link rel="icon" href="../assets/img/emblema.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="portal">
+<div class="app">
+  <aside class="side" aria-label="Menú del paciente">
+    <a href="../index.html" class="brand brand--light">
+      <img src="../assets/img/emblema.png" alt="" class="brand__logo" width="40" height="40">
+      <span class="brand__text"><b>Bio</b>Esencia</span>
+    </a>
+    <span class="side__role">Mi cuenta</span>
+    <nav>
+      <a href="#inicio"><i>🏠</i>Inicio</a>
+      <a href="#reservar"><i>➕</i>Nueva reserva</a>
+      <a href="#reservas"><i>📅</i>Mis reservas</a>
+      <a href="#registro"><i>📝</i>Mi registro inicial</a>
+      <a href="#documentos"><i>📄</i>Mis documentos</a>
+      <a href="#perfil"><i>👤</i>Mi perfil</a>
+    </nav>
+    <div class="side__foot">
+      <div class="side__user"><span class="av">MR</span><div><b>María Rojas</b><small>Paciente</small></div></div>
+      <a href="index.html" class="side__out">↩ Cerrar sesión</a>
+    </div>
+  </aside>
+  <div class="scrim"></div>
+
+  <main class="main">
+    <div class="top">
+      <button class="menu-btn" aria-label="Abrir menú">☰</button>
+      <div><h1 id="pageTitle"></h1><p id="pageSub"></p></div>
+      <div class="top__actions"><a href="#reservar" class="pbtn pbtn--copper">➕ Reservar cita</a></div>
+    </div>
+
+    <!-- INICIO -->
+    <section class="view" id="inicio">
+      <div class="hero-card">
+        <div>
+          <small>Tu próxima cita</small>
+          <h2 id="nextTitle"></h2>
+          <p id="nextMeta"></p>
+        </div>
+        <a href="#" class="pbtn" onclick="BIO.toast('El enlace de videollamada se activa 10 minutos antes.');return false">🎥 Entrar a la videollamada</a>
+      </div>
+
+      <div class="quick">
+        <a href="#reservar"><i>➕</i><b>Reservar una cita</b><small>Elige servicio, profesional y horario</small></a>
+        <a href="#registro"><i>📝</i><b>Completa tu registro</b><small>Formulario 01 · 3 de 5 pasos listos</small></a>
+        <a href="#documentos"><i>💊</i><b>Ver mis documentos</b><small>Récipe y hoja de ruta</small></a>
+      </div>
+
+      <div class="grid2">
+        <div class="panel">
+          <div class="panel__head"><h2>Mis próximas citas</h2><a href="#reservas" class="pbtn pbtn--ghost pbtn--sm">Ver todas</a></div>
+          <div class="rows" id="proximas"></div>
+        </div>
+        <div class="panel">
+          <h2>Tu recorrido de atención</h2>
+          <p style="color:var(--muted);font-size:.9rem">Según el servicio que reservas, tu atención sigue una de dos rutas.</p>
+          <div class="rows">
+            <div class="row"><div class="row__main"><b>Ruta médica</b><small>Registro → Entrevista → Historia clínica → Récipe</small></div><em class="ruta ruta--medica">Médica</em></div>
+            <div class="row"><div class="row__main"><b>Ruta terapéutica</b><small>Registro → Entrevista → Historia terapéutica → Hoja de ruta</small></div><em class="ruta ruta--terapeutica">Terapéutica</em></div>
+          </div>
+        </div>
+      </div>
+      <p class="sample">Datos de ejemplo para la maqueta.</p>
+    </section>
+
+    <!-- NUEVA RESERVA -->
+    <section class="view" id="reservar">
+      <div class="panel">
+        <div class="wizard__steps" id="wSteps"><span>1. Servicio</span><span>2. Profesional</span><span>3. Fecha y hora</span><span>4. Confirmar</span></div>
+
+        <div class="wpane" data-w="0">
+          <h2>¿Qué servicio necesitas?</h2>
+          <div class="pick" id="pickServicio"></div>
+        </div>
+
+        <div class="wpane" data-w="1">
+          <h2>Elige a tu profesional</h2>
+          <div class="pick" id="pickPro"></div>
+        </div>
+
+        <div class="wpane" data-w="2">
+          <h2>Elige fecha y hora</h2>
+          <div class="pick days" id="pickDia"></div>
+          <div class="pick slots" id="pickHora"></div>
+          <fieldset class="ff" style="margin-top:1.2rem"><legend>Modalidad</legend>
+            <div class="opts"><label class="opt"><input type="radio" name="wMod" value="Online" checked><span>Online</span></label><label class="opt"><input type="radio" name="wMod" value="Presencial"><span>Presencial</span></label></div>
+          </fieldset>
+        </div>
+
+        <div class="wpane" data-w="3">
+          <h2>Revisa y confirma</h2>
+          <dl class="summary" id="wResumen"></dl>
+          <p class="fx__nota" style="margin-top:1rem">Al confirmar te pediremos completar tu <b>Registro Inicial (formulario 01)</b> si aún no lo has terminado.</p>
+        </div>
+
+        <div class="wizard__nav">
+          <button type="button" class="pbtn pbtn--ghost" id="wPrev">← Atrás</button>
+          <button type="button" class="pbtn" id="wNext">Continuar →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MIS RESERVAS -->
+    <section class="view" id="reservas">
+      <div class="panel">
+        <div class="panel__head"><h2>Historial de reservas</h2>
+          <div class="chips" id="chipsRes"><button class="chip is-on" data-f="todas">Todas</button><button class="chip" data-f="proximas">Próximas</button><button class="chip" data-f="pasadas">Pasadas</button></div>
+        </div>
+        <div class="rows" id="listaRes"></div>
+      </div>
+    </section>
+
+    <!-- REGISTRO INICIAL -->
+    <section class="view" id="registro"><div id="form01"></div></section>
+
+    <!-- DOCUMENTOS -->
+    <section class="view" id="documentos">
+      <div class="docs">
+        <button class="doc is-on" data-doc="05"><i>💊</i><div><b>Récipe e indicaciones</b><small>Dra. Lucía Paredes · 19 dic 2026</small></div></button>
+        <button class="doc" data-doc="06"><i>🗓️</i><div><b>Mi hoja de ruta de 7 días</b><small>Mariana Quispe · 15 dic 2026</small></div></button>
+      </div>
+      <div id="docView"></div>
+    </section>
+
+    <!-- PERFIL -->
+    <section class="view" id="perfil">
+      <div class="panel">
+        <h2>Datos de la cuenta</h2>
+        <form class="fx__grid" onsubmit="event.preventDefault();BIO.toast('Perfil actualizado (simulado).')">
+          <div class="ff"><label for="pNom">Nombre y apellidos</label><input id="pNom" value="María Rojas"></div>
+          <div class="ff"><label for="pMail">Correo</label><input id="pMail" type="email" value="maria@ejemplo.com"></div>
+          <div class="ff"><label for="pTel">Teléfono / WhatsApp</label><input id="pTel" type="tel" value="+51 999 111 222"></div>
+          <div class="ff"><label for="pZona">Zona horaria</label><select id="pZona"><option>Lima (GMT-5)</option><option>Bogotá (GMT-5)</option><option>Ciudad de México (GMT-6)</option><option>Madrid (GMT+1)</option></select></div>
+          <div class="ff ff--full"><label class="opt"><input type="checkbox" checked><span>Recibir recordatorios de mis citas por WhatsApp</span></label></div>
+          <div class="ff ff--full"><button class="pbtn" type="submit" style="justify-self:start">Guardar cambios</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/formularios.js"></script>
+<script src="js/portal.js"></script>
+<script>
+{
+  const yo = "María Rojas";
+  // Reservas de esta paciente (ejemplo)
+  const mias = [
+    { ...BIO.reservas[0] },
+    { id: "R-1031", paciente: yo, servicio: "reiki", pro: 3, fecha: "2026-12-29", hora: "18:00", modalidad: "Online", estado: "Pendiente" },
+    { id: "R-0990", paciente: yo, servicio: "medica-integrativa", pro: 1, fecha: "2026-12-19", hora: "09:00", modalidad: "Online", estado: "Atendida" },
+    { id: "R-0975", paciente: yo, servicio: "reiki", pro: 3, fecha: "2026-12-15", hora: "17:00", modalidad: "Online", estado: "Atendida" },
+  ];
+  const hoy = new Date(2026, 11, 20);
+  const futuras = () => mias.filter((r) => BIO.dia(r.fecha) >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+  const pintarInicio = () => {
+    const n = futuras()[0];
+    document.getElementById("nextTitle").textContent = `${BIO.srv(n.servicio).nombre} con ${BIO.pro(n.pro).nombre}`;
+    document.getElementById("nextMeta").textContent = `${BIO.fmtDia(n.fecha)} · ${n.hora} · ${n.modalidad}`;
+    document.getElementById("proximas").innerHTML = futuras().map((r) => BIO.fila(r)).join("");
+  };
+
+  let filtro = "todas";
+  const pintarReservas = () => {
+    const list = mias.filter((r) => filtro === "todas" || (filtro === "proximas") === (BIO.dia(r.fecha) >= hoy))
+      .sort((a, b) => b.fecha.localeCompare(a.fecha));
+    document.getElementById("listaRes").innerHTML = list.map((r) => BIO.fila(r, `${BIO.rutaTag(BIO.srv(r.servicio).ruta)} ${BIO.estadoBadge(r.estado)}`)).join("");
+  };
+  document.querySelectorAll("#chipsRes .chip").forEach((c) => c.addEventListener("click", () => {
+    document.querySelectorAll("#chipsRes .chip").forEach((x) => x.classList.toggle("is-on", x === c));
+    filtro = c.dataset.f; pintarReservas();
+  }));
+
+  /* ---------- Asistente de reserva ---------- */
+  const w = { paso: 0, servicio: null, pro: null, dia: null, hora: null };
+  const panes = document.querySelectorAll(".wpane");
+  const steps = document.querySelectorAll("#wSteps span");
+  const radio = (name, value, inner, checked) => `<label><input type="radio" name="${name}" value="${value}" ${checked ? "checked" : ""}><span>${inner}</span></label>`;
+
+  document.getElementById("pickServicio").innerHTML = BIO.servicios.map((s) =>
+    radio("wSrv", s.id, `<b>${BIO.esc(s.nombre)}</b>${BIO.rutaTag(s.ruta)}`)).join("");
+
+  const pintarPros = () => {
+    const pros = BIO.profesionales.filter((p) => p.activo && p.servicios.includes(w.servicio));
+    document.getElementById("pickPro").innerHTML = pros.length
+      ? pros.map((p) => radio("wPro", p.id, `<span class="pro__top"><span class="av">${p.ini}</span><span><b>${BIO.esc(p.nombre)}</b><br><small>${BIO.esc(p.esp)}</small></span></span>`)).join("")
+      : `<p class="fx__nota">Por ahora no hay profesionales disponibles para este servicio. Elige otro o escríbenos por WhatsApp.</p>`;
+  };
+  const dias = Array.from({ length: 7 }, (_, i) => new Date(2026, 11, 21 + i));
+  document.getElementById("pickDia").innerHTML = dias.map((d, i) =>
+    radio("wDia", i, `<small>${d.toLocaleDateString("es-PE", { weekday: "short" })}</small><b>${d.getDate()}</b>`)).join("");
+  document.getElementById("pickHora").innerHTML = ["08:00", "09:00", "10:30", "12:00", "15:00", "16:30", "18:00", "19:30"].map((h) => radio("wHora", h, h)).join("");
+
+  const val = (n) => document.querySelector(`input[name=${n}]:checked`)?.value;
+  const listo = () => [() => val("wSrv"), () => val("wPro"), () => val("wDia") && val("wHora"), () => true][w.paso]();
+  const irA = (p) => {
+    w.paso = p;
+    panes.forEach((x, i) => x.classList.toggle("is-on", i === p));
+    steps.forEach((s, i) => { s.classList.toggle("is-on", i === p); s.classList.toggle("is-done", i < p); });
+    document.getElementById("wPrev").disabled = p === 0;
+    document.getElementById("wNext").textContent = p === 3 ? "Confirmar reserva" : "Continuar →";
+    if (p === 1) pintarPros();
+    if (p === 3) {
+      const s = BIO.srv(val("wSrv"));
+      const d = dias[val("wDia")];
+      document.getElementById("wResumen").innerHTML = [
+        ["Servicio", BIO.esc(s.nombre)], ["Ruta de atención", BIO.rutaTag(s.ruta)], ["Profesional", BIO.esc(BIO.pro(+val("wPro")).nombre)],
+        ["Fecha", d.toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long" })], ["Hora", val("wHora") + " (Lima, GMT-5)"], ["Modalidad", val("wMod")],
+      ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+    }
+  };
+  document.getElementById("wPrev").addEventListener("click", () => irA(w.paso - 1));
+  document.getElementById("wNext").addEventListener("click", () => {
+    if (!listo()) return BIO.toast(["Elige un servicio para continuar.", "Elige un profesional para continuar.", "Elige un día y una hora para continuar."][w.paso]);
+    if (w.paso < 3) return irA(w.paso + 1);
+    w.servicio = val("wSrv");
+    const d = dias[val("wDia")];
+    mias.push({ id: "R-NUEVA", paciente: yo, servicio: val("wSrv"), pro: +val("wPro"), fecha: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, hora: val("wHora"), modalidad: val("wMod"), estado: "Pendiente" });
+    document.querySelectorAll(".wpane input").forEach((i) => { if (i.name !== "wMod") i.checked = false; });
+    irA(0);
+    BIO.toast("¡Reserva enviada! Te confirmaremos por correo y WhatsApp.");
+    location.hash = "reservas";
+  });
+  document.getElementById("pickServicio").addEventListener("change", () => { w.servicio = val("wSrv"); });
+  irA(0);
+
+  /* ---------- Documentos ---------- */
+  const docView = document.getElementById("docView");
+  const verDoc = (id) => {
+    document.querySelectorAll(".doc").forEach((d) => d.classList.toggle("is-on", d.dataset.doc === id));
+    BIO.render(docView, id, { soloLectura: true, soloParte: id === "06" ? "A" : null, paciente: yo });
+  };
+  document.querySelectorAll(".doc").forEach((d) => d.addEventListener("click", () => verDoc(d.dataset.doc)));
+
+  let form01Listo = false;
+  BIO.app({
+    inicio: ["Hola, María 🌿", "Este es tu espacio de bienestar."],
+    reservar: ["Nueva reserva", "Agenda tu teleconsulta en 4 pasos."],
+    reservas: ["Mis reservas", "Tus citas próximas y pasadas."],
+    registro: ["Mi registro inicial", "Formulario 01 · Necesario antes de tu primera atención."],
+    documentos: ["Mis documentos", "Lo que tus profesionales te entregan."],
+    perfil: ["Mi perfil", "Tus datos de contacto y preferencias."],
+  }, (v) => {
+    if (v === "inicio") pintarInicio();
+    if (v === "reservas") pintarReservas();
+    if (v === "registro" && !form01Listo) { BIO.render(document.getElementById("form01"), "01", { paciente: yo }); form01Listo = true; }
+    if (v === "documentos" && !docView.innerHTML) verDoc("05");
+  });
+}
+</script>
+</body>
+</html>
